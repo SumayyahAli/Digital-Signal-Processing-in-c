@@ -1,0 +1,71 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+
+
+#define SIG_LENGTH 320
+
+extern double InputSignal_f32_1kHz_15kHz[SIG_LENGTH]; // Signal
+double Output_signal[SIG_LENGTH];
+
+//---------------------------------------------------------
+
+void calc_running_sum(double *signal_source, double *signal_out, int signal_length);
+
+
+//----------------------------------------------------------
+int main()
+{
+    //Pointers to each files "declaring names for pointers"
+    FILE *input_sig_fptr, *output_sig_fptr;
+
+//------------------------------------------------------------
+ calc_running_sum((double *)&InputSignal_f32_1kHz_15kHz[0], (double *)&Output_signal[0], (int) SIG_LENGTH);
+
+
+//-------------------------------------------------------------
+    //open files
+    input_sig_fptr = fopen("input_signal.dat", "w");
+    output_sig_fptr = fopen("output_signal.dat", "w");
+
+    // ------------------* Input Signals *--------------------
+    for( int i =0; i<SIG_LENGTH; i++)
+    {
+        fprintf(input_sig_fptr,"\n%f",InputSignal_f32_1kHz_15kHz[i]);
+    }
+
+    fclose(input_sig_fptr);
+
+    // ------------------* Impulse Response ( Low Pass Filter) *--------------------
+
+   //-------------------------------
+
+
+    //-----------------------* Output of Convolution computing *-----------------------
+
+    for(int i =0; i < SIG_LENGTH ; i++)
+    {
+        fprintf(output_sig_fptr, "\n%f",Output_signal[i] );
+    }
+
+    fclose(output_sig_fptr);
+
+
+    return 0;
+}
+
+// Running Sum Algorthim
+
+void calc_running_sum(double *signal_source, double *signal_out, int signal_length)
+{
+
+    for(int i = 0; i < signal_length; i++)
+    {
+        if (i == 0)
+            signal_out[i] = signal_source[i];
+        else
+           signal_out[i] = signal_out[i-1] + signal_source[i];
+
+    }
+
+}
