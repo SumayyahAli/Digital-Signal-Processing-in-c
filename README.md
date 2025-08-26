@@ -28,11 +28,9 @@ The filter was designed in MATLAB, with coefficients extracted and applied in a 
 The running sum algorithm smooths out the signal effectively by averaging values over a running window. Unlike the convolution algorithm, it does so without introducing a sharp cutoff frequency, providing a gradual smoothing effect.
 
 ---
-## Discrete Fourier Transform (DFT)
-
+## Discrete Fourier Transform (DFT) Analysis
 <img width="666" alt="Screenshot 2025-01-01 at 4 21 24 pm" src="https://github.com/user-attachments/assets/87e866b5-0ada-4a2e-907a-3cc78250074b" />
 
-### Discrete Fourier Transform (DFT) Analysis
 
 The DFT of the **`Input Signal.dat`**  shows:
 - **1 kHz peak** : base signal  
