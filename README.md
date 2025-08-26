@@ -14,6 +14,7 @@ All the core algorithms are written in **C** (FIR convolution, Running Sum, and 
 
 Designed and implemented an FIR low-pass filter to remove high-frequency noise (15 kHz) while preserving the baseband signal (1 kHz). 
 The filter was designed in MATLAB, with coefficients extracted and applied in a C based convolution code. 
+
 ---
 
 ##  Running Sum Algorithm
